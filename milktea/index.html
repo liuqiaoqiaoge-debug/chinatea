@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-root="../">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>十大奶茶品牌解码局 · 茶底溯源、咖啡因红绿灯与隐藏点单 · CHINATEA 鲜叶局</title>
+  <meta name="description" content="收录霸王茶姬、喜茶、茉莉奶白、茶颜悦色、古茗、爷爷不泡茶、茶百道、奈雪的茶、一点点、蜜雪冰城十大奶茶品牌的招牌茶底溯源、官方级咖啡因失眠红绿灯、低卡点单口令与居家原叶复刻配方。" />
+  <link rel="canonical" href="https://chinatea.pvf.cc/milktea/" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <meta name="theme-color" content="#F2F5F3" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="CHINATEA 鲜叶局" />
+  <meta property="og:url" content="https://chinatea.pvf.cc/milktea/" />
+  <meta property="og:title" content="十大奶茶品牌解码局 · 防失眠咖啡因红绿灯与控卡点单" />
+  <meta property="og:description" content="伯牙绝弦、万里木兰、幽兰拿铁、东方栀子、四季春玛奇朵到底是什么原叶茶底？多少毫克咖啡因？怎么点低卡又好喝？" />
+  <meta property="og:image" content="https://chinatea.pvf.cc/assets/milktea-modern.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body>
+  <header class="site-header is-solid" id="siteHeader">
+    <div class="container nav-inner">
+      <a href="../" class="brand-mark">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>CHINATEA 鲜叶局</span>
+      </a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navLinks">菜单</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="../">首页总览</a></li>
+        <li><a href="./" aria-current="page">奶茶品牌局</a></li>
+        <li><a href="../teas/">原叶显影馆</a></li>
+        <li><a href="../mixology/">冰杯特调吧</a></li>
+        <li><a href="../coldbrew/">冷萃与黑话</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main class="subpage-main">
+    <header class="workspace-masthead">
+      <div class="container">
+        <h1>喝奶茶不再半夜睁眼到天亮，十大品牌茶底与控卡点法全解码</h1>
+        <p>为什么一杯热饮大杯浓红茶轻乳的咖啡因顶得上两罐半红牛？按品牌和咖啡因红绿灯一键筛选 18 款国民爆款，直接复制减脂点单备注，或用三块钱同源原叶在家复刻。</p>
+      </div>
+    </header>
+
+    <section class="section" id="milkteaWorkspace" aria-labelledby="mtExplorerHeading">
+      <div class="container">
+        <div class="milktea-banner">
+          <img src="../assets/milktea-modern.jpg" alt="银灰石面上的新中式茉莉鲜牛乳轻乳茶与碧根果咸奶盖茶，旁置横州茉莉干茶芽" width="1344" height="756" fetchpriority="high" />
+        </div>
+
+        <h2 class="section-title" id="mtExplorerHeading" style="margin-bottom: 1.35rem;">按品牌与咖啡因红绿灯查爆款单品</h2>
+
+        <div class="filter-Controls-stack">
+          <div class="seg-rail" role="tablist" aria-label="切换奶茶品牌" id="mtBrandRail"></div>
+
+          <div class="filter-bar-row">
+            <div class="seg-rail" role="tablist" aria-label="咖啡因红绿灯分级" id="mtLightRail">
+              <button type="button" class="seg-btn" role="tab" aria-selected="true" data-light="all">全部咖啡因档</button>
+              <button type="button" class="seg-btn" role="tab" aria-selected="false" data-light="green">绿灯 &lt;50mg（晚间友好）</button>
+              <button type="button" class="seg-btn" role="tab" aria-selected="false" data-light="yellow">黄灯 50~100mg（傍晚前喝）</button>
+              <button type="button" class="seg-btn" role="tab" aria-selected="false" data-light="red">红灯 &gt;100mg（下午慎点）</button>
+            </div>
+            <input type="search" class="search-input" id="mtSearchInput" placeholder="搜单品或茶底：伯牙绝弦 / 栀子 / 幽兰 / 柠檬" aria-label="搜索奶茶单品或茶底" />
+          </div>
+        </div>
+
+        <div class="milktea-workspace">
+          <div class="drink-directory-list" id="mtDrinkList" role="listbox" aria-label="奶茶爆款单品列表"></div>
+
+          <article class="receipt-sheet decoder-sticky" aria-live="polite">
+            <div class="receipt-meta">
+              <span id="mtDetBrand">霸王茶姬 · 红灯高因</span>
+              <span>大杯标准参考值</span>
+            </div>
+            <h3 class="receipt-tea-name" id="mtDetName">伯牙绝弦（含轻因版对照）</h3>
+            <p class="receipt-origin" id="mtDetBase">原叶茶底：广西横州茉莉雪芽</p>
+
+            <div class="meter-list">
+              <div>
+                <div class="meter-row-top">
+                  <span>整杯咖啡因含量（对标美式 180mg）</span>
+                  <strong id="mtDetCafText">115 mg</strong>
+                </div>
+                <div class="meter-track">
+                  <div class="meter-fill" id="mtDetCafBar" style="width: 52%;"></div>
+                </div>
+                <p style="margin-top: 0.35rem; font-size: var(--text-sm); color: var(--ink-muted);" id="mtDetCafNote"></p>
+              </div>
+
+              <div>
+                <div class="meter-row-top">
+                  <span>热量瘦身空间</span>
+                  <strong id="mtDetCalText">标准 168 kcal → 控卡 118 kcal</strong>
+                </div>
+                <div class="meter-track">
+                  <div class="meter-fill" id="mtDetCalBar" style="width: 33%;"></div>
+                </div>
+              </div>
+            </div>
+
+            <p class="receipt-formula" id="mtDetOrder"></p>
+            <p class="receipt-verdict" id="mtDetDiy"></p>
+
+            <div class="receipt-actions">
+              <button type="button" class="btn-primary" id="mtCopyOrderBtn">复制控卡点单口令</button>
+              <span class="copy-feedback" id="mtCopyFeedback" role="status"></span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-surface" aria-labelledby="brandMatrixTitle">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title" id="brandMatrixTitle">十大国民新茶饮品牌原叶茶底全景速查表</h2>
+          <p class="section-desc">现在的头部奶茶店本质上就是中国名优原叶茶的最大采购商。摸清每家擅长的王牌茶底，点单永远不踩雷。</p>
+        </div>
+
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>品牌名称</th>
+                <th>核心定位与健康特色</th>
+                <th>主力原叶茶底体系</th>
+                <th>主流价格带</th>
+              </tr>
+            </thead>
+            <tbody id="mtBrandTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <p class="footer-brand">CHINATEA 鲜叶局 · chinatea.pvf.cc/milktea/</p>
+        <p style="margin-top: 0.45rem; max-width: 56ch;">饮品咖啡因与热量数据综合各品牌官方小程序健康计算器、红绿灯公示及常规大杯标准冰测算（热饮或去冰因茶汤占比更高，实际咖啡因通常上浮 15%~30%）。</p>
+      </div>
+      <ul class="footer-links">
+        <li><a href="../">首页总览</a></li>
+        <li><a href="./">奶茶品牌局</a></li>
+        <li><a href="../teas/">原叶显影馆</a></li>
+        <li><a href="../mixology/">冰杯特调吧</a></li>
+        <li><a href="../coldbrew/">冷萃与黑话</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/app.js"></script>
+</body>
+</html>

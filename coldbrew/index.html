@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-root="../">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>冷萃科学实验台 · 出汤计时器与茶圈黑话破译词典 · CHINATEA 鲜叶局</title>
+  <meta name="description" content="为什么4°C冷水泡茶清甜不苦还不失眠？对比冷萃与热泡的咖啡因、EGCG苦涩多酚与L-茶氨酸溶出率，内置工位出汤秒表、打工人年度省钱计算器与茶圈黑话人话词典。" />
+  <link rel="canonical" href="https://chinatea.pvf.cc/coldbrew/" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <meta name="theme-color" content="#F2F5F3" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="CHINATEA 鲜叶局" />
+  <meta property="og:url" content="https://chinatea.pvf.cc/coldbrew/" />
+  <meta property="og:title" content="500ml 矿泉水瓶冷萃实验台 & 茶圈黑话人话词典" />
+  <meta property="og:description" content="冷热溶出科学对比、水滴声防泡苦秒表、打工人替换奶茶年度省钱账本与反割韭菜黑话破译。" />
+  <meta property="og:image" content="https://chinatea.pvf.cc/assets/desk-leaves-lab.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body>
+  <header class="site-header is-solid" id="siteHeader">
+    <div class="container nav-inner">
+      <a href="../" class="brand-mark">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>CHINATEA 鲜叶局</span>
+      </a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navLinks">菜单</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="../">首页总览</a></li>
+        <li><a href="../milktea/">奶茶品牌局</a></li>
+        <li><a href="../teas/">原叶显影馆</a></li>
+        <li><a href="../mixology/">冰杯特调吧</a></li>
+        <li><a href="./" aria-current="page">冷萃与黑话</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main class="subpage-main">
+    <header class="workspace-masthead">
+      <div class="container">
+        <h1>不用买茶具，一瓶冷水锁住鲜甜茶氨酸，十秒拆穿茶圈黑话</h1>
+        <p>用食品化学解释为什么矿泉水瓶冷泡永远不苦不涩，顺手用工位出汤秒表和反割韭菜词典武装你的每一次喝茶与买茶决策。</p>
+      </div>
+    </header>
+
+    <section class="section" id="coldbrew" aria-labelledby="coldbrewTitle">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title" id="coldbrewTitle">4°C 冷萃 vs 92°C 热泡：三维风味物质溶出实验台</h2>
+          <p class="section-desc">沸水会把致苦的酯型儿茶素（EGCG）和大部分咖啡因瞬间逼出；低温冷水则像天然筛网一样截留苦涩，把亲水鲜甜的 L-茶氨酸完整留在茶汤里。</p>
+        </div>
+
+        <div class="coldbrew-layout">
+          <div>
+            <div class="lab-photo">
+              <img src="../assets/desk-leaves-lab.jpg" alt="银灰石面上的四款中国原叶标本平铺：扁平翠绿龙井、披毫福鼎白牡丹、紧结乌龙茶球与金毫滇红" width="1152" height="864" fetchpriority="high" />
+            </div>
+            <p class="safety-callout">
+              <strong>冷泡食安铁律：</strong>绿茶、茉莉花茶、白牡丹、清香乌龙与凤凰单丛均可直接冷水投瓶；但<strong>紧压熟普与陈年黑茶严禁直接冷水生泡</strong>（后发酵陈化含环境微生物孢子，须用 95°C 以上沸水润洗热萃后加冰急冷）。
+            </p>
+          </div>
+
+          <div>
+            <div class="seg-rail" role="tablist" aria-label="切换冲泡温度对比溶出率" id="extractionRail">
+              <button type="button" class="seg-btn" role="tab" aria-selected="true" data-mode="cold4c">4°C 冰箱冷萃</button>
+              <button type="button" class="seg-btn" role="tab" aria-selected="false" data-mode="coldRoom">22°C 工位常温泡</button>
+              <button type="button" class="seg-btn" role="tab" aria-selected="false" data-mode="hot92c">92°C 马克杯热泡</button>
+            </div>
+
+            <p style="margin-top: 1.15rem;" id="extSummary">低温大幅截留致苦酯型儿茶素与一半以上咖啡因，亲水鲜甜的 L-茶氨酸几乎全数保留，怎么泡都是清甜爽口。</p>
+
+            <div class="lab-bars">
+              <div>
+                <div class="meter-row-top">
+                  <span>咖啡因相对溶出率</span>
+                  <strong id="extCafText">仅析出约 38%（下午喝不心慌、不易失眠）</strong>
+                </div>
+                <div class="meter-track">
+                  <div class="meter-fill" id="extCafBar" style="width: 38%;"></div>
+                </div>
+              </div>
+              <div>
+                <div class="meter-row-top">
+                  <span>致苦酯型儿茶素（EGCG）溶出率</span>
+                  <strong id="extEgcgText">苦涩多酚仅析出 35%（久泡不锁喉、不刮胃）</strong>
+                </div>
+                <div class="meter-track">
+                  <div class="meter-fill" id="extEgcgBar" style="width: 35%;"></div>
+                </div>
+              </div>
+              <div>
+                <div class="meter-row-top">
+                  <span>鲜甜 L-茶氨酸溶出率</span>
+                  <strong id="extTheaText">鲜甜茶氨酸析出 92%（高氨酚比，天然清甜）</strong>
+                </div>
+                <div class="meter-track">
+                  <div class="meter-fill" id="extTheaBar" style="width: 92%;"></div>
+                </div>
+              </div>
+            </div>
+
+            <p class="lab-rule-box" id="extRule">实操公式：500ml 矿泉水倒掉一口腾出空间，投入 3.5~4.5g 原叶，拧紧放冰箱冷藏 4~8 小时；睡前投茶，早八直接拎走。</p>
+          </div>
+        </div>
+
+        <div class="tools-duo">
+          <div>
+            <h3 class="tool-title">工位防泡苦出汤计时器（到点轻声水滴提醒）</h3>
+            <div class="seg-rail" role="radiogroup" aria-label="冲泡计时预设" id="timerPresetRail">
+              <button type="button" class="seg-btn" role="radio" aria-checked="true" data-sec="90">绿茶/茉莉 90秒</button>
+              <button type="button" class="seg-btn" role="radio" aria-checked="false" data-sec="120">乌龙/单丛 120秒</button>
+              <button type="button" class="seg-btn" role="radio" aria-checked="false" data-sec="150">红茶/白茶 150秒</button>
+              <button type="button" class="seg-btn" role="radio" aria-checked="false" data-sec="2700">常温冷泡 45分</button>
+            </div>
+            <p class="timer-display" id="timerReadout">01:30</p>
+            <div class="timer-controls">
+              <button type="button" class="btn-primary" id="timerToggleBtn">开始冲泡计时</button>
+              <button type="button" class="link-reset" id="timerResetBtn">重置时间</button>
+              <span class="copy-feedback" id="timerStatus" role="status"></span>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="tool-title">打工人原叶自泡省钱与减糖账本</h3>
+            <div class="seg-rail" role="radiogroup" aria-label="对比替换的日常饮品" id="compareDrinkRail">
+              <button type="button" class="seg-btn" role="radio" aria-checked="true" data-price="18" data-sugar="7">替换 ¥18 现制奶茶/果茶</button>
+              <button type="button" class="seg-btn" role="radio" aria-checked="false" data-price="5" data-sugar="0">替换 ¥5 便利店瓶装无糖茶</button>
+            </div>
+            <label for="cupsRange" style="display: block; margin-top: 1rem; font-size: var(--text-sm); color: var(--ink-muted);">
+              每周喝茶杯数：<strong style="color: var(--ink);" id="cupsPerWeekVal">7 杯 / 周</strong>（按原叶自泡均价 ¥1.8/杯测算）
+            </label>
+            <input type="range" id="cupsRange" class="range-slider" min="2" max="21" value="7" step="1" />
+            <p class="savings-readout" id="yearlySavingsText">每年净省 ¥5,896 · 少摄入约 2,548 块方糖</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-surface" id="glossary" aria-labelledby="glossaryTitle">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title" id="glossaryTitle">把茶圈玄学黑话翻译成人话，买茶不再交学费</h2>
+          <p class="section-desc">看到岩韵、锁喉、明前特级和大师私房就头大？用食品化学和国家标准十秒拆穿话术，只看 SC 许可与真实体感。</p>
+        </div>
+
+        <div class="glossary-toolbar">
+          <div class="seg-rail" role="tablist" aria-label="黑话分类筛选" id="glossaryFilterRail">
+            <button type="button" class="seg-btn" role="tab" aria-selected="true" data-gcat="all">全部词条</button>
+            <button type="button" class="seg-btn" role="tab" aria-selected="false" data-gcat="flavor">风味体感词</button>
+            <button type="button" class="seg-btn" role="tab" aria-selected="false" data-gcat="pitfall">买茶防坑词</button>
+            <button type="button" class="seg-btn" role="tab" aria-selected="false" data-gcat="grade">等级与时令真相</button>
+          </div>
+          <input type="search" class="search-input" id="glossarySearch" placeholder="搜黑话：如 锁喉 / 私房茶 / 特级 / 冷后浑" aria-label="搜索茶圈术语" />
+        </div>
+
+        <div class="glossary-list" id="glossaryList"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <p class="footer-brand">CHINATEA 鲜叶局 · chinatea.pvf.cc/coldbrew/</p>
+        <p style="margin-top: 0.45rem; max-width: 56ch;">茶氨酸与咖啡因协同脑电 α 波文献参考 Nobre et al. (2008) 与 Owen et al. (2008)；买预包装原叶茶请认准 SC 食品生产许可证编号。</p>
+      </div>
+      <ul class="footer-links">
+        <li><a href="../">首页总览</a></li>
+        <li><a href="../milktea/">奶茶品牌局</a></li>
+        <li><a href="../teas/">原叶显影馆</a></li>
+        <li><a href="../mixology/">冰杯特调吧</a></li>
+        <li><a href="./">冷萃与黑话</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/app.js"></script>
+</body>
+</html>

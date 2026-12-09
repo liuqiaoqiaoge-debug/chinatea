@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-root="../">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>原叶二维风味显影馆 · 12款口粮茶汤色与国标六大茶类 · CHINATEA 鲜叶局</title>
+  <meta name="description" content="像选香水一样选中国原叶茶：12款年轻人口粮茶二维风味坐标、真实茶汤色泽实时显影、前中后调拆解、不交智商税克价参考及国标 GB/T 30766 六大茶类速查表。" />
+  <link rel="canonical" href="https://chinatea.pvf.cc/teas/" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <meta name="theme-color" content="#0A140F" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="CHINATEA 鲜叶局" />
+  <meta property="og:url" content="https://chinatea.pvf.cc/teas/" />
+  <meta property="og:title" content="原叶二维风味显影馆 · 像选香水一样看懂汤色与前中后调" />
+  <meta property="og:description" content="12款零踩雷年轻人口粮原叶二维坐标、真实茶汤显影、合理克价与国标六大茶类对照。" />
+  <meta property="og:image" content="https://chinatea.pvf.cc/assets/desk-leaves-lab.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body>
+  <header class="site-header is-solid" id="siteHeader">
+    <div class="container nav-inner">
+      <a href="../" class="brand-mark">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>CHINATEA 鲜叶局</span>
+      </a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navLinks">菜单</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="../">首页总览</a></li>
+        <li><a href="../milktea/">奶茶品牌局</a></li>
+        <li><a href="./" aria-current="page">原叶显影馆</a></li>
+        <li><a href="../mixology/">冰杯特调吧</a></li>
+        <li><a href="../coldbrew/">冷萃与黑话</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main class="subpage-main">
+    <header class="workspace-masthead">
+      <div class="container">
+        <h1>像选香水一样选中国原叶，一眼看懂汤色、前中后调与真实底价</h1>
+        <p>把复杂的茶山头和年份玄学全部砍掉。从茉莉银针、鸭屎香单丛到五年陈老寿眉，点按二维坐标即可查看冷萃与热泡咖啡因对比，找到每杯不到两块钱的日常好口粮。</p>
+      </div>
+    </header>
+
+    <section class="section section-dark" id="spectrum" aria-labelledby="spectrumTitle">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title" id="spectrumTitle">12 款年轻人口粮原叶二维风味显影盘</h2>
+          <p class="section-desc">横轴代表香气走向（左清鲜花草豆香，右熟果炭焙木质），纵轴代表咖啡因唤醒强度。点击任意节点切换茶样档案。</p>
+        </div>
+
+        <div class="spectrum-toolbar">
+          <div class="seg-rail" role="tablist" aria-label="风味显影盘筛选" id="spectrumFilterRail">
+            <button type="button" class="seg-btn" role="tab" aria-selected="true" data-filter="all">全部 12 款口粮</button>
+            <button type="button" class="seg-btn" role="tab" aria-selected="false" data-filter="cold">冷萃神仙茶</button>
+            <button type="button" class="seg-btn" role="tab" aria-selected="false" data-filter="morning">早八咖啡平替</button>
+            <button type="button" class="seg-btn" role="tab" aria-selected="false" data-filter="afternoon">下午四点后友好</button>
+          </div>
+        </div>
+
+        <div class="spectrum-layout">
+          <div class="spectrum-board-wrap">
+            <div class="spectrum-board" id="spectrumBoard" role="region" aria-label="中国茶二维风味坐标画布">
+              <span class="axis-label axis-top">醒神高扬（热泡咖啡因较高）</span>
+              <span class="axis-label axis-bottom">温和低因（午后与晚间友好）</span>
+              <span class="axis-label axis-left">清鲜花草豆香</span>
+              <span class="axis-label axis-right">醇厚熟果焙火</span>
+            </div>
+            <div class="tea-quick-rail" id="teaQuickRail" aria-label="快速切换茶样"></div>
+          </div>
+
+          <div class="specimen-panel" id="specimenPanel" aria-live="polite">
+            <div>
+              <div class="specimen-top">
+                <svg class="liquor-cup-svg" viewBox="0 0 100 100" aria-label="真实茶汤色泽预览杯">
+                  <defs>
+                    <radialGradient id="liquorGrad" cx="38%" cy="35%" r="65%">
+                      <stop offset="0%" id="liquorStopLight" stop-color="#E8EEB8" />
+                      <stop offset="100%" id="liquorStopDeep" stop-color="#C9D67A" />
+                    </radialGradient>
+                  </defs>
+                  <circle cx="50" cy="50" r="45" fill="#F8FAF8" stroke="rgba(255,255,255,0.28)" stroke-width="2" />
+                  <circle cx="50" cy="50" r="35" fill="url(#liquorGrad)" />
+                  <path d="M32 34 A24 24 0 0 1 64 28" fill="none" stroke="rgba(255,255,255,0.55)" stroke-width="3" stroke-linecap="round" />
+                </svg>
+                <div>
+                  <h3 class="specimen-title" id="specName">横州茉莉银针</h3>
+                  <p class="specimen-sub" id="specOrigin">花茶（绿茶坯） · 广西横州 · 福建烘青绿茶坯</p>
+                </div>
+              </div>
+
+              <ul class="notes-list" style="margin-top: 1.35rem;">
+                <li><span>前调</span><strong id="specTop">刚剥开的冰镇鲜茉莉花瓣</strong></li>
+                <li><span>中调</span><strong id="specHeart">清甜蔗糖水与嫩玉米须</strong></li>
+                <li><span>后调</span><strong id="specBase">干净爽利的薄荷感凉甜回味</strong></li>
+              </ul>
+            </div>
+
+            <dl class="specimen-metrics">
+              <div>
+                <dt>冷萃 / 热泡咖啡因</dt>
+                <dd id="specCaf">冷萃 21mg / 热泡 42mg</dd>
+              </div>
+              <div>
+                <dt>不交学费合理克价</dt>
+                <dd id="specPrice">¥0.45~0.85/g</dd>
+              </div>
+              <div>
+                <dt>自泡单杯成本</dt>
+                <dd id="specCup">约 ¥1.8/杯</dd>
+              </div>
+            </dl>
+
+            <p class="specimen-tip" id="specColdFormula">极简冷萃：500ml 冷矿泉水投 3.5g，冰箱冷藏 4 小时即可。</p>
+            <p class="specimen-tip" id="specTip">防翻车提示：千万别用刚烧开的 100°C 沸水闷盖子，否则娇嫩花香会变成闷熟菜叶味。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-surface" aria-labelledby="sixTeaTitle">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title" id="sixTeaTitle">一张表读懂中国六大茶类（国标 GB/T 30766-2014）</h2>
+          <p class="section-desc">同一棵茶树上的鲜叶，只因杀青、摇青、闷黄或渥堆工艺不同，就分化出从鲜爽绿茶到暖润红茶与黑茶的完整光谱。</p>
+        </div>
+
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>基本茶类</th>
+                <th>发酵程度区间</th>
+                <th>决定性工艺链</th>
+                <th>年轻人零踩雷代表茶</th>
+                <th>风味与肠胃体感提示</th>
+              </tr>
+            </thead>
+            <tbody id="sixTeaTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <p class="footer-brand">CHINATEA 鲜叶局 · chinatea.pvf.cc/teas/</p>
+        <p style="margin-top: 0.45rem; max-width: 56ch;">茶叶分类遵循国家标准 GB/T 30766-2014《茶叶分类》；口粮克价参考正规 SC 品牌日常散茶与原叶包主流透明区间。</p>
+      </div>
+      <ul class="footer-links">
+        <li><a href="../">首页总览</a></li>
+        <li><a href="../milktea/">奶茶品牌局</a></li>
+        <li><a href="./">原叶显影馆</a></li>
+        <li><a href="../mixology/">冰杯特调吧</a></li>
+        <li><a href="../coldbrew/">冷萃与黑话</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/app.js"></script>
+</body>
+</html>

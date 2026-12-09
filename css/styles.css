@@ -94,9 +94,10 @@ a {
   transition: background-color 200ms var(--ease-out), color 200ms var(--ease-out), border-color 200ms var(--ease-out), box-shadow 200ms var(--ease-out);
 }
 
-.site-header.is-scrolled {
+.site-header.is-scrolled,
+.site-header.is-solid {
   color: var(--ink);
-  background-color: rgba(242, 245, 243, 0.94);
+  background-color: rgba(242, 245, 243, 0.96);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border-bottom-color: var(--border);
@@ -129,7 +130,8 @@ a {
   transition: background-color 200ms var(--ease-out);
 }
 
-.site-header.is-scrolled .brand-dot {
+.site-header.is-scrolled .brand-dot,
+.site-header.is-solid .brand-dot {
   background-color: var(--accent);
 }
 
@@ -153,8 +155,20 @@ a {
   opacity: 1;
 }
 
-.site-header.is-scrolled .nav-links a:hover {
+.site-header.is-scrolled .nav-links a:hover,
+.site-header.is-solid .nav-links a:hover,
+.nav-links a[aria-current="page"] {
   color: var(--accent);
+  opacity: 1;
+}
+
+.site-header:not(.is-scrolled):not(.is-solid) .nav-links a[aria-current="page"] {
+  color: var(--accent-on-dark);
+  opacity: 1;
+}
+
+.nav-links a[aria-current="page"] {
+  font-weight: 700;
 }
 
 .nav-toggle {
@@ -963,6 +977,239 @@ input:focus-visible {
   text-decoration: underline;
 }
 
+/* Subpage Workspace Masthead (Direct live workspace entry, zero 100vh marketing banner) */
+.subpage-main {
+  padding-top: 4.25rem;
+}
+
+.workspace-masthead {
+  padding-top: clamp(2.5rem, 5vw, 4rem);
+  padding-bottom: clamp(1.75rem, 3vw, 2.5rem);
+  border-bottom: 1px solid var(--border);
+  background-color: var(--surface);
+}
+
+.workspace-masthead h1 {
+  font-size: clamp(2.1rem, 4.2vw, 3.35rem);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  max-width: 44rem;
+}
+
+.workspace-masthead p {
+  margin-top: 0.85rem;
+  font-size: var(--text-body);
+  color: var(--ink-muted);
+  max-width: 62ch;
+}
+
+/* Home Second-Level Channel Directory Grid (Hairline architectural grid, zero nested card cages) */
+.channel-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  border-top: 1px solid var(--border);
+  border-left: 1px solid var(--border);
+}
+
+.channel-link-tile {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.25rem;
+  padding: clamp(1.6rem, 3vw, 2.35rem);
+  background-color: var(--surface);
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  transition: background-color 180ms var(--ease-out);
+}
+
+.channel-link-tile:hover {
+  background-color: #FAFDFB;
+}
+
+.channel-url {
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.channel-title {
+  margin-top: 0.4rem;
+  font-size: var(--text-heading);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.channel-desc {
+  margin-top: 0.65rem;
+  font-size: var(--text-body);
+  color: var(--ink-muted);
+  max-width: 54ch;
+}
+
+.channel-cta {
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.channel-link-tile:hover .channel-cta {
+  color: var(--accent);
+}
+
+/* Milk-Tea Brand Decoder Workspace (/milktea/) */
+.milktea-banner {
+  margin-bottom: 2rem;
+  border-radius: 14px;
+  overflow: hidden;
+  aspect-ratio: 21 / 8;
+  background-color: var(--surface-tint);
+}
+
+.milktea-banner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.filter-Controls-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  margin-bottom: 2rem;
+}
+
+.filter-bar-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.milktea-workspace {
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;
+  gap: clamp(1.75rem, 3.5vw, 3rem);
+  align-items: start;
+}
+
+.drink-directory-list {
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+}
+
+.drink-row-btn {
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--border);
+  padding: 1.05rem 0.85rem;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  transition: background-color 160ms var(--ease-out);
+}
+
+.drink-row-btn:hover {
+  background-color: rgba(19, 122, 62, 0.04);
+}
+
+.drink-row-btn[aria-selected="true"] {
+  background-color: var(--surface);
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+
+.drink-row-title {
+  font-size: var(--text-body);
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.drink-row-sub {
+  margin-top: 0.2rem;
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
+}
+
+.drink-row-right {
+  text-align: right;
+  flex-shrink: 0;
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+
+.light-green { color: #137A3E; }
+.light-yellow { color: #94580A; }
+.light-red { color: #B42318; }
+
+.decoder-sticky {
+  position: sticky;
+  top: 5.5rem;
+}
+
+.inline-text-link {
+  color: var(--accent);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Clean Semantic Data Tables (6-tea standard & 10-brand index) */
+.table-scroll {
+  width: 100%;
+  overflow-x: auto;
+  border-top: 1px solid var(--border);
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  min-width: 620px;
+}
+
+.data-table th,
+.data-table td {
+  padding: 0.95rem 0.85rem;
+  border-bottom: 1px solid var(--border);
+  font-size: var(--text-sm);
+  vertical-align: top;
+}
+
+.data-table th {
+  font-weight: 700;
+  color: var(--ink);
+  background-color: rgba(227, 234, 229, 0.45);
+}
+
+.data-table td strong {
+  font-size: var(--text-body);
+  font-weight: 700;
+  color: var(--ink);
+}
+
+@media (max-width: 920px) {
+  .channel-grid,
+  .milktea-workspace {
+    grid-template-columns: 1fr;
+  }
+
+  .milktea-banner {
+    aspect-ratio: 16 / 9;
+  }
+
+  .decoder-sticky {
+    position: static;
+  }
+}
+
 /* Responsive Mobile Adaptation (390x844 zero horizontal overflow) */
 @media (max-width: 920px) {
   .matcher-grid,
@@ -1011,7 +1258,8 @@ input:focus-visible {
     display: none;
   }
 
-  .site-header.is-scrolled .nav-links {
+  .site-header.is-scrolled .nav-links,
+  .site-header.is-solid .nav-links {
     background-color: var(--surface);
     color: var(--ink);
     border-bottom-color: var(--border);
