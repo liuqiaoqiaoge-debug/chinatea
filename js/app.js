@@ -417,6 +417,21 @@
     renderDrinkList();
   }
 
+  // Helper: Normalize tea category key across all 24 teas
+  function getTeaCatKey(tea) {
+    if (tea.catKey) return tea.catKey;
+    const c = tea.category || "";
+    if (c.includes("普洱") || c.includes("黑茶")) return "puer";
+    if (c.includes("花茶") || c.includes("再加工乌龙")) return "scented";
+    if (c.includes("绿茶")) return "green";
+    if (c.includes("乌龙")) return "oolong";
+    if (c.includes("红茶")) return "black";
+    if (c.includes("白茶") || c.includes("黄茶")) return "white_yellow";
+    return "other";
+  }
+
+  let globalSelectSpecimen = null;
+
   // 4. 2D Flavor Spectrum & Real-Time Liquor Visualizer (/teas/ & Home)
   const board = document.getElementById("spectrumBoard");
   const quickRail = document.getElementById("teaQuickRail");
@@ -444,7 +459,7 @@
       document.getElementById("specTip").textContent = "防翻车提示：" + tea.antiFailTip;
 
       const coldEl = document.getElementById("specColdFormula");
-      if (coldEl) coldEl.textContent = "极简冷萃：" + tea.coldFormula;
+      if (coldEl) coldEl.textContent = "冲泡方案：" + tea.coldFormula;
 
       board.querySelectorAll(".spectrum-node").forEach(function (node) {
         node.classList.toggle("is-active", node.getAttribute("data-tea-id") === activeTeaId);
@@ -453,6 +468,7 @@
         btn.setAttribute("aria-pressed", String(btn.getAttribute("data-tea-id") === activeTeaId));
       });
     }
+    globalSelectSpecimen = selectSpecimen;
 
     DATA.teas.forEach(function (tea) {
       const node = document.createElement("button");
@@ -489,7 +505,9 @@
         const filterKey = tab.getAttribute("data-filter");
         let firstVisible = null;
         DATA.teas.forEach(function (tea) {
-          const match = filterKey === "all" || tea.tags.includes(filterKey);
+          const match =
+            filterKey === "all" ||
+            (filterKey === "puer" ? getTeaCatKey(tea) === "puer" : tea.tags.includes(filterKey));
           if (match && !firstVisible) firstVisible = tea.id;
           const node = board.querySelector('.spectrum-node[data-tea-id="' + tea.id + '"]');
           const qBtn = quickRail.querySelector('.tea-list-btn[data-tea-id="' + tea.id + '"]');
@@ -497,11 +515,116 @@
           if (qBtn) qBtn.style.display = match ? "" : "none";
         });
         const currentTea = DATA.teas.find(function (t) { return t.id === activeTeaId; });
-        if (currentTea && filterKey !== "all" && !currentTea.tags.includes(filterKey) && firstVisible) {
+        const curMatches = currentTea && (filterKey === "all" || (filterKey === "puer" ? getTeaCatKey(currentTea) === "puer" : currentTea.tags.includes(filterKey)));
+        if (!curMatches && firstVisible) {
           selectSpecimen(firstVisible);
         }
       });
     });
+  }
+
+  // 4B. 24-Tea Whole-Leaf Specimen Atlas Grid (Home & /teas/)
+  const atlasGrid = document.getElementById("teaAtlasGrid");
+  const atlasFilterRail = document.getElementById("teaAtlasFilterRail");
+  const atlasSearch = document.getElementById("teaAtlasSearch");
+  if (atlasGrid) {
+    let activeAtlasCat = "all";
+
+    function renderAtlasGrid() {
+      const q = ((atlasSearch && atlasSearch.value) || "").trim().toLowerCase();
+      const filtered = DATA.teas.filter(function (tea) {
+        const catOk = activeAtlasCat === "all" || getTeaCatKey(tea) === activeAtlasCat;
+        if (!catOk) return false;
+        if (!q) return true;
+        return (
+          tea.name.toLowerCase().includes(q) ||
+          tea.category.toLowerCase().includes(q) ||
+          tea.origin.toLowerCase().includes(q) ||
+          tea.topNote.toLowerCase().includes(q) ||
+          tea.heartNote.toLowerCase().includes(q) ||
+          tea.baseNote.toLowerCase().includes(q)
+        );
+      });
+
+      if (filtered.length === 0) {
+        atlasGrid.innerHTML = '<div class="tea-atlas-cell"><p class="atlas-tea-title">未找到匹配的茶叶</p><p class="atlas-cat-line">试试切换「全部 24 款名茶」或搜索“普洱”“小青柑”“龙井”“茉莉”。</p></div>';
+        return;
+      }
+
+      atlasGrid.innerHTML = "";
+      filtered.forEach(function (tea) {
+        const card = document.createElement("article");
+        card.className = "tea-atlas-cell";
+        card.innerHTML =
+          '<div>' +
+            '<div class="atlas-head-row">' +
+              '<div class="atlas-name-wrap">' +
+                '<span class="liquor-swatch" style="background-color: ' + tea.liquorHex + ';" title="茶汤参考色"></span>' +
+                '<h3 class="atlas-tea-title">' + tea.name + '</h3>' +
+              '</div>' +
+              '<span class="atlas-cost">约 ¥' + tea.cupCost.toFixed(1) + '/杯</span>' +
+            '</div>' +
+            '<p class="atlas-cat-line">' + tea.category + " · " + tea.origin + '</p>' +
+            '<p class="atlas-notes">香调：' + tea.topNote + " · " + tea.heartNote + '</p>' +
+            '<p class="atlas-brew-line">' + tea.mugFormula + '</p>' +
+          '</div>' +
+          '<div class="atlas-foot-row">' +
+            '<span>冷萃 ' + tea.caffeineColdMg + "mg / 热泡 " + tea.caffeineHotMg + 'mg</span>' +
+            '<button type="button" class="atlas-jump-btn" data-jump-tea="' + tea.id + '">定位显影盘 →</button>' +
+          '</div>';
+        card.querySelector("[data-jump-tea]").addEventListener("click", function () {
+          if (globalSelectSpecimen) {
+            globalSelectSpecimen(tea.id);
+            const specSec = document.getElementById("spectrum");
+            if (specSec) specSec.scrollIntoView({ behavior: "smooth" });
+          } else {
+            window.location.href = ROOT_PREFIX + "teas/?tea=" + encodeURIComponent(tea.id);
+          }
+        });
+        atlasGrid.appendChild(card);
+      });
+    }
+
+    if (atlasFilterRail) {
+      atlasFilterRail.querySelectorAll(".seg-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          atlasFilterRail.querySelectorAll(".seg-btn").forEach(function (b) {
+            b.setAttribute("aria-selected", "false");
+          });
+          btn.setAttribute("aria-selected", "true");
+          activeAtlasCat = btn.getAttribute("data-tcat");
+          renderAtlasGrid();
+        });
+      });
+    }
+    if (atlasSearch) {
+      atlasSearch.addEventListener("input", renderAtlasGrid);
+    }
+    renderAtlasGrid();
+  }
+
+  // 4C. Pu'er 4-Form Decoder (Home & /teas/)
+  const puerRail = document.getElementById("puerFormRail");
+  if (puerRail && DATA.puerForms) {
+    function renderPuerForm(key) {
+      const f = DATA.puerForms[key] || DATA.puerForms.shoupu;
+      document.getElementById("puerFormTitle").textContent = f.title;
+      document.getElementById("puerFormSub").textContent = f.badgeLine;
+      document.getElementById("puerFormDiff").textContent = "风味与工艺真相：" + f.difference;
+      document.getElementById("puerFormBrew").textContent = "工位零翻车泡法：" + f.brewRule;
+      document.getElementById("puerFormPrice").textContent = "不交学费参考价：" + f.fairPrice;
+    }
+
+    puerRail.querySelectorAll(".seg-btn").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        puerRail.querySelectorAll(".seg-btn").forEach(function (b) {
+          b.setAttribute("aria-selected", "false");
+        });
+        btn.setAttribute("aria-selected", "true");
+        renderPuerForm(btn.getAttribute("data-pform"));
+      });
+    });
+    renderPuerForm("shoupu");
   }
 
   // Six Tea Categories Table (/teas/)

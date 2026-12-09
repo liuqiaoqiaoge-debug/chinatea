@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CHINATEA 鲜叶局 · 年轻人的原叶茶与新茶饮解码实验室</title>
-  <meta name="description" content="CHINATEA 鲜叶局：打通十大奶茶品牌茶底揭秘、防失眠咖啡因红绿灯、12款口粮原叶二维风味显影盘、500ml矿泉水瓶冷萃与便利店三分钟冰杯特调。" />
+  <title>CHINATEA 鲜叶局 · 24款全品类中国名茶、云南普洱与十大奶茶解码站</title>
+  <meta name="description" content="CHINATEA 鲜叶局：覆盖六大茶类 24 款国民口粮名茶、云南普洱茶（熟普/生普/小青柑/碎银子）年轻化解码、十大奶茶品牌咖啡因红绿灯与 500ml 矿泉水瓶冷萃指南。" />
   <link rel="canonical" href="https://chinatea.pvf.cc/" />
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
   <meta name="theme-color" content="#0A140F" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="CHINATEA 鲜叶局" />
   <meta property="og:url" content="https://chinatea.pvf.cc/" />
-  <meta property="og:title" content="CHINATEA 鲜叶局 · 懂原叶，也懂你手里的那杯奶茶" />
-  <meta property="og:description" content="霸王茶姬/喜茶/茉莉奶白/茶颜悦色咖啡因红绿灯与控卡点法、两块钱工位原叶冷萃与便利店冰杯特调。" />
+  <meta property="og:title" content="CHINATEA 鲜叶局 · 从云南普洱到十大奶茶一次喝明白" />
+  <meta property="og:description" content="24款中国名茶全图鉴、普洱生熟柑普十秒分清、十大奶茶品牌失眠红绿灯与两块钱工位冷萃。" />
   <meta property="og:image" content="https://chinatea.pvf.cc/assets/hero-coldbrew.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <script type="application/ld+json">
@@ -22,7 +22,7 @@
     "name": "CHINATEA 鲜叶局",
     "url": "https://chinatea.pvf.cc/",
     "inLanguage": "zh-CN",
-    "description": "面向年轻世代的原叶茶与新茶饮解码实验室，涵盖主流奶茶品牌茶底溯源与咖啡因防失眠指南、二维原叶风味显影盘、便利店特调及矿泉水瓶冷萃实验台。"
+    "description": "面向年轻世代的全品类中国原叶茶（含六大茶类24款名茶与云南普洱茶全系）及新茶饮解码实验室。"
   }
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -56,21 +56,83 @@
       </div>
       <div class="container">
         <div class="hero-content">
-          <h1 class="hero-title" id="heroHeading">好茶不装老，懂原叶也懂你手里的那杯奶茶</h1>
-          <p class="hero-sub">查十大奶茶品牌真实咖啡因与控卡点单口令，或用两块钱原叶加矿泉水瓶在家复刻鲜甜本味。</p>
+          <h1 class="hero-title" id="heroHeading">好茶不装老，从云南普洱到十大奶茶一次喝明白</h1>
+          <p class="hero-sub">横跨六大茶类 24 款国民口粮名茶、普洱生熟柑普全解码、大牌奶茶失眠红绿灯与两块钱工位冷萃。</p>
           <div class="hero-actions">
-            <a href="#matcher" class="btn-primary">30 秒测测此刻喝哪杯</a>
+            <a href="#atlas" class="btn-primary">浏览 24 款中国名茶图鉴</a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Dual-Mode Matcher (Branded Milk Tea Takeout + Whole-Leaf Cold-Brew / Mug / Mixology) -->
+    <!-- Section 1: 24-Tea Whole-Leaf Specimen Atlas Grid -->
+    <section class="section" id="atlas" aria-labelledby="atlasTitle">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title" id="atlasTitle">六大茶类 24 款国民代表名茶，一眼看清汤色、香调与工位泡法</h2>
+          <p class="section-desc">不再只有寥寥几款茶。从云南勐海熟普、景迈兰香生普、新会小青柑、安化金花茯砖，到龙井、恩施玉露、鸭屎香、冻顶金萱、祁红、英红九号、白牡丹与蒙顶黄芽，全部标清真实茶汤色与每杯两块钱以内的口粮底价。</p>
+        </div>
+
+        <div class="atlas-toolbar">
+          <div class="seg-rail" role="tablist" aria-label="按茶类筛选24款名茶" id="teaAtlasFilterRail">
+            <button type="button" class="seg-btn" role="tab" aria-selected="true" data-tcat="all">全部 24 款名茶</button>
+            <button type="button" class="seg-btn" role="tab" aria-selected="false" data-tcat="puer">普洱与黑茶 (4)</button>
+            <button type="button" class="seg-btn" role="tab" aria-selected="false" data-tcat="green">绿茶 (5)</button>
+            <button type="button" class="seg-btn" role="tab" aria-selected="false" data-tcat="oolong">乌龙青茶 (5)</button>
+            <button type="button" class="seg-btn" role="tab" aria-selected="false" data-tcat="black">红茶 (4)</button>
+            <button type="button" class="seg-btn" role="tab" aria-selected="false" data-tcat="white_yellow">白茶与黄茶 (4)</button>
+            <button type="button" class="seg-btn" role="tab" aria-selected="false" data-tcat="scented">花茶调香 (2)</button>
+          </div>
+          <input type="search" class="search-input" id="teaAtlasSearch" placeholder="搜茶名或风味：普洱 / 小青柑 / 豆香 / 蜜桃 / 玫瑰" aria-label="搜索24款名茶" />
+        </div>
+
+        <div class="tea-atlas-grid" id="teaAtlasGrid"></div>
+      </div>
+    </section>
+
+    <!-- Section 2: Dedicated Yunnan Pu'er Tea Young Decoder -->
+    <section class="section section-surface" id="puer" aria-labelledby="puerTitle">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title" id="puerTitle">普洱茶不搞金融玄学：熟普、生普、小青柑、碎银子十秒分清</h2>
+          <p class="section-desc">很多年轻人以为普洱茶都是又贵又涩的老茶饼，其实吃火锅最刮油暖胃的红玛瑙熟普、一颗在工位泡一整天的新会小青柑、以及做冰博克 Dirty 封神的糯香普洱，单杯只要一块五。</p>
+        </div>
+
+        <div class="puer-spotlight-grid">
+          <div class="puer-photo">
+            <img src="./assets/puer-spotlight.jpg" alt="深灰石台上的玻璃公道杯盛满红浓透亮的勐海熟普玛瑙茶汤，旁置普洱紧压茶块、新会小青柑与冰镇熟普鲜奶分层特调" width="1344" height="756" loading="lazy" />
+          </div>
+
+          <div>
+            <div class="seg-rail" role="tablist" aria-label="切换普洱茶四种常见形态" id="puerFormRail">
+              <button type="button" class="seg-btn" role="tab" aria-selected="true" data-pform="shoupu">勐海陈年熟普</button>
+              <button type="button" class="seg-btn" role="tab" aria-selected="false" data-pform="shengpu">景迈兰香生普</button>
+              <button type="button" class="seg-btn" role="tab" aria-selected="false" data-pform="xiaoqinggan">新会小青柑</button>
+              <button type="button" class="seg-btn" role="tab" aria-selected="false" data-pform="suiyinzi">糯米香与碎银子</button>
+            </div>
+
+            <div class="puer-panel" aria-live="polite">
+              <div>
+                <p class="puer-subline" id="puerFormSub">后发酵黑茶逻辑 · 性温醇滑 · 火锅烤肉局救星</p>
+                <h3 id="puerFormTitle" style="margin-top: 0.3rem;">勐海陈年熟普 · 暖胃刮油的红玛瑙汤</h3>
+              </div>
+              <ul class="puer-points">
+                <li id="puerFormDiff"></li>
+                <li id="puerFormBrew"></li>
+                <li id="puerFormPrice"></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Dual-Mode Matcher (20 Branded Milk Teas + 24 Whole-Leaf Teas) -->
     <section class="section" id="matcher" aria-labelledby="matcherTitle">
       <div class="container">
         <div class="section-header">
           <h2 class="section-title" id="matcherTitle">点大牌奶茶还是自己泡原叶？按时段防失眠精准配饮</h2>
-          <p class="section-desc">选好当前时间、今天想点外卖奶茶还是工位自泡、以及馋哪种香气，实时算出对比美式咖啡（180mg 咖啡因）的睡眠安全值、控卡隐藏点法与两块钱原叶平替。</p>
+          <p class="section-desc">后台现已接入全部 24 款中国名茶与 10 大奶茶品牌 20 款招牌单品。选好现在几点、怎么喝、馋哪种香气，一秒算出睡眠安全值与控卡口令。</p>
         </div>
 
         <div class="matcher-grid">
@@ -98,28 +160,28 @@
             <div class="control-group">
               <span class="control-label" id="flavorGroupLabel">偏爱哪种香气走向？</span>
               <div class="seg-rail" role="radiogroup" aria-labelledby="flavorGroupLabel" data-matcher-group="flavor">
-                <button type="button" class="seg-btn" role="radio" aria-checked="true" data-val="floral">茉莉栀子白花香</button>
-                <button type="button" class="seg-btn" role="radio" aria-checked="false" data-val="fruity">蜜桃鲜果甜香</button>
-                <button type="button" class="seg-btn" role="radio" aria-checked="false" data-val="umami">清爽绿茶柠檬</button>
-                <button type="button" class="seg-btn" role="radio" aria-checked="false" data-val="roasted">浓郁红茶焙火乳香</button>
+                <button type="button" class="seg-btn" role="radio" aria-checked="true" data-val="floral">茉莉栀子兰花香</button>
+                <button type="button" class="seg-btn" role="radio" aria-checked="false" data-val="fruity">柑普蜜桃鲜果香</button>
+                <button type="button" class="seg-btn" role="radio" aria-checked="false" data-val="umami">海苔豆乳鲜爽调</button>
+                <button type="button" class="seg-btn" role="radio" aria-checked="false" data-val="roasted">熟普红茶醇厚乳香</button>
               </div>
             </div>
           </div>
 
           <article class="receipt-sheet" aria-live="polite" id="receiptSheet">
             <div class="receipt-meta">
-              <span id="receiptStamp">奶茶点单处方 · 午后防困档</span>
+              <span id="receiptStamp">奶茶点单处方</span>
               <span id="receiptPriceLine">控卡点法约 116 kcal</span>
             </div>
             <h3 class="receipt-tea-name" id="receiptTeaName">古茗 · 云岭茉莉白</h3>
             <p class="receipt-origin" id="receiptOrigin">真实茶底：茉莉白茶拼配原叶 + 冷链鲜牛乳</p>
-            <p class="receipt-formula" id="receiptFormula">点少冰三分糖或不另外加糖，白茶毫香叠茉莉清甜。</p>
+            <p class="receipt-formula" id="receiptFormula">点少冰三分糖或不另外加糖。</p>
 
             <div class="meter-list">
               <div>
                 <div class="meter-row-top">
                   <span>预计单杯咖啡因（对比美式 180mg）</span>
-                  <strong id="receiptCafVal">约 72 mg · 相当于 0.40 杯美式</strong>
+                  <strong id="receiptCafVal">约 72 mg</strong>
                 </div>
                 <div class="meter-track">
                   <div class="meter-fill" id="receiptCafBar" style="width: 35%;"></div>
@@ -136,7 +198,7 @@
               </div>
             </div>
 
-            <p class="receipt-verdict" id="receiptVerdict">白茶拼配基底比纯绿茶更温和，整杯约 65~80mg。</p>
+            <p class="receipt-verdict" id="receiptVerdict">白茶拼配基底比纯绿茶更温和。</p>
 
             <div class="receipt-actions">
               <button type="button" class="btn-primary" id="copyReceiptBtn">复制今日点单与复刻小票</button>
@@ -147,65 +209,18 @@
       </div>
     </section>
 
-    <!-- Second-Level URLs Channel Hub -->
-    <section class="section section-surface" id="channels" aria-labelledby="channelsTitle">
-      <div class="container">
-        <div class="section-header">
-          <h2 class="section-title" id="channelsTitle">四大独立二级频道，从奶茶控进阶原叶玩家</h2>
-          <p class="section-desc">每个二级网址均为可独立收藏与检索的深度工具页，覆盖门店点单防踩雷、原叶风味显影、便利店 DIY 调饮与冷萃科学。</p>
-        </div>
-
-        <div class="channel-grid">
-          <a class="channel-link-tile" href="./milktea/">
-            <div>
-              <p class="channel-url">chinatea.pvf.cc/milktea/</p>
-              <h3 class="channel-title">十大奶茶品牌解码局</h3>
-              <p class="channel-desc">全量收录霸王茶姬、喜茶、茉莉奶白、茶颜悦色、古茗、爷爷不泡茶、茶百道、奈雪、一点点、蜜雪冰城 18 款招牌茶底溯源、失眠红绿灯、控卡暗号与 ¥3 居家复刻。</p>
-            </div>
-            <span class="channel-cta">进入奶茶品牌解码局 →</span>
-          </a>
-
-          <a class="channel-link-tile" href="./teas/">
-            <div>
-              <p class="channel-url">chinatea.pvf.cc/teas/</p>
-              <h3 class="channel-title">原叶二维风味显影馆</h3>
-              <p class="channel-desc">像选香水一样选中国原叶茶：12 款年轻人口粮茶二维风味坐标、真实茶汤色泽显影、前中后调拆解，附国标 GB/T 30766 六大茶类一张表读懂。</p>
-            </div>
-            <span class="channel-cta">进入原叶风味显影馆 →</span>
-          </a>
-
-          <a class="channel-link-tile" href="./mixology/">
-            <div>
-              <p class="channel-url">chinatea.pvf.cc/mixology/</p>
-              <h3 class="channel-title">便利店三分钟冰杯特调吧</h3>
-              <p class="channel-desc">茉莉椰青水、鸭屎香青柠气泡、正山小种冰博克、伯牙风味茉莉轻乳等 8 款爆款液体分层可视化配比，好喝不胖立省 80% 预算。</p>
-            </div>
-            <span class="channel-cta">进入便利店冰杯特调吧 →</span>
-          </a>
-
-          <a class="channel-link-tile" href="./coldbrew/">
-            <div>
-              <p class="channel-url">chinatea.pvf.cc/coldbrew/</p>
-              <h3 class="channel-title">冷萃实验台与茶圈黑话词典</h3>
-              <p class="channel-desc">揭秘 4°C 冷水为什么截留苦涩多酚、保留鲜甜 L-茶氨酸；内置工位水滴声出汤秒表、年度奶茶替代省钱计算器与反割韭菜黑话翻译器。</p>
-            </div>
-            <span class="channel-cta">进入冷萃实验台与黑话词典 →</span>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- Home Interactive Preview: 2D Flavor Spectrum -->
+    <!-- Section 4: 24-Tea 2D Flavor Spectrum -->
     <section class="section section-dark" id="spectrum" aria-labelledby="spectrumTitle">
       <div class="container">
         <div class="section-header">
-          <h2 class="section-title" id="spectrumTitle">大牌奶茶背后的真茶底，点按看懂汤色与前中后调</h2>
-          <p class="section-desc">伯牙绝弦背后是横州茉莉绿茶，声声乌龙背后是蜜香乌龙，针王苹果背后是凤庆滇红。点按下方坐标圆点直接预览 12 款原叶本尊，或前往 /teas/ 查看完整六大茶类图鉴。</p>
+          <h2 class="section-title" id="spectrumTitle">24 款中国名茶二维风味星图，点按圆点实时显影茶汤</h2>
+          <p class="section-desc">从左上的翡翠绿恩施玉露、山野兰香景迈生普，到右下的玛瑙红勐海熟普与陈年老寿眉，点击任意汤色圆点即可查看香水式前中后调与防翻车提示。</p>
         </div>
 
         <div class="spectrum-toolbar">
           <div class="seg-rail" role="tablist" aria-label="风味显影盘筛选" id="spectrumFilterRail">
-            <button type="button" class="seg-btn" role="tab" aria-selected="true" data-filter="all">全部 12 款口粮</button>
+            <button type="button" class="seg-btn" role="tab" aria-selected="true" data-filter="all">全部 24 款名茶</button>
+            <button type="button" class="seg-btn" role="tab" aria-selected="false" data-filter="puer">普洱与黑茶</button>
             <button type="button" class="seg-btn" role="tab" aria-selected="false" data-filter="cold">冷萃神仙茶</button>
             <button type="button" class="seg-btn" role="tab" aria-selected="false" data-filter="morning">早八咖啡平替</button>
             <button type="button" class="seg-btn" role="tab" aria-selected="false" data-filter="afternoon">下午四点后友好</button>
@@ -214,13 +229,13 @@
 
         <div class="spectrum-layout">
           <div class="spectrum-board-wrap">
-            <div class="spectrum-board" id="spectrumBoard" role="region" aria-label="中国茶二维风味坐标画布">
+            <div class="spectrum-board" id="spectrumBoard" role="region" aria-label="24款中国茶二维风味坐标画布">
               <span class="axis-label axis-top">醒神高扬（热泡咖啡因较高）</span>
               <span class="axis-label axis-bottom">温和低因（午后与晚间友好）</span>
-              <span class="axis-label axis-left">清鲜花草豆香</span>
-              <span class="axis-label axis-right">醇厚熟果焙火</span>
+              <span class="axis-label axis-left">清鲜花草海苔豆香</span>
+              <span class="axis-label axis-right">醇厚熟果炭焙陈香</span>
             </div>
-            <div class="tea-quick-rail" id="teaQuickRail" aria-label="快速切换茶样"></div>
+            <div class="tea-quick-rail" id="teaQuickRail" aria-label="快速切换24款茶样"></div>
           </div>
 
           <div class="specimen-panel" id="specimenPanel" aria-live="polite">
@@ -229,8 +244,8 @@
                 <svg class="liquor-cup-svg" viewBox="0 0 100 100" aria-label="真实茶汤色泽预览杯">
                   <defs>
                     <radialGradient id="liquorGrad" cx="38%" cy="35%" r="65%">
-                      <stop offset="0%" id="liquorStopLight" stop-color="#E8EEB8" />
-                      <stop offset="100%" id="liquorStopDeep" stop-color="#C9D67A" />
+                      <stop offset="0%" id="liquorStopLight" stop-color="#8C2618" />
+                      <stop offset="100%" id="liquorStopDeep" stop-color="#4E1008" />
                     </radialGradient>
                   </defs>
                   <circle cx="50" cy="50" r="45" fill="#F8FAF8" stroke="rgba(255,255,255,0.28)" stroke-width="2" />
@@ -238,35 +253,84 @@
                   <path d="M32 34 A24 24 0 0 1 64 28" fill="none" stroke="rgba(255,255,255,0.55)" stroke-width="3" stroke-linecap="round" />
                 </svg>
                 <div>
-                  <h3 class="specimen-title" id="specName">横州茉莉银针</h3>
-                  <p class="specimen-sub" id="specOrigin">花茶（绿茶坯） · 广西横州 · 福建烘青绿茶坯</p>
+                  <h3 class="specimen-title" id="specName">勐海宫廷陈年熟普洱</h3>
+                  <p class="specimen-sub" id="specOrigin">普洱茶（熟茶 · 渥堆后发酵） · 云南西双版纳勐海</p>
                 </div>
               </div>
 
               <ul class="notes-list" style="margin-top: 1.35rem;">
-                <li><span>前调</span><strong id="specTop">刚剥开的冰镇鲜茉莉花瓣</strong></li>
-                <li><span>中调</span><strong id="specHeart">清甜蔗糖水与嫩玉米须</strong></li>
-                <li><span>后调</span><strong id="specBase">干净爽利的薄荷感凉甜回味</strong></li>
+                <li><span>前调</span><strong id="specTop">温润陈年木质香与秋日晒干红枣</strong></li>
+                <li><span>中调</span><strong id="specHeart">绵稠糯米汤感与甘草桂圆甜醇</strong></li>
+                <li><span>后调</span><strong id="specBase">入口丝滑零苦涩，胃里像盖了层暖毯</strong></li>
               </ul>
             </div>
 
             <dl class="specimen-metrics">
               <div>
                 <dt>冷萃 / 热泡咖啡因</dt>
-                <dd id="specCaf">冷萃 21mg / 热泡 42mg</dd>
+                <dd id="specCaf">冷萃 26mg / 热泡 42mg</dd>
               </div>
               <div>
                 <dt>不交学费合理克价</dt>
-                <dd id="specPrice">¥0.45~0.85/g</dd>
+                <dd id="specPrice">¥0.35~0.85/g</dd>
               </div>
               <div>
                 <dt>自泡单杯成本</dt>
-                <dd id="specCup">约 ¥1.8/杯</dd>
+                <dd id="specCup">约 ¥1.6/杯</dd>
               </div>
             </dl>
 
-            <p class="specimen-tip" id="specTip">防翻车提示：千万别用刚烧开的 100°C 沸水闷盖子，否则娇嫩花香会变成闷熟菜叶味。</p>
+            <p class="specimen-tip" id="specColdFormula">冲泡方案：先用 100°C 沸水快冲 5 秒倒掉润茶，再用 160ml 沸水泡 2 分钟浇满大冰杯急冷。</p>
+            <p class="specimen-tip" id="specTip">防翻车提示：正规大厂口粮熟普散茶或小饼几十块就能喝好几个月。</p>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Second-Level URLs Channel Hub -->
+    <section class="section section-surface" id="channels" aria-labelledby="channelsTitle">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title" id="channelsTitle">四大独立二级网址，收藏你最常用的茶工具台</h2>
+          <p class="section-desc">每个二级网址均已独立上线并互通数据，从查大牌奶茶失眠值到便利店 DIY 熟普冰博克 Dirty 一键直达。</p>
+        </div>
+
+        <div class="channel-grid">
+          <a class="channel-link-tile" href="./milktea/">
+            <div>
+              <p class="channel-url">chinatea.pvf.cc/milktea/</p>
+              <h3 class="channel-title">十大奶茶品牌解码局（20 款爆款）</h3>
+              <p class="channel-desc">涵盖霸王茶姬（含陈柑普洱、伯牙绝弦、万里木兰）、喜茶（含碎银子糯香熟普轻乳）、茉莉奶白、茶颜悦色、古茗、爷爷不泡茶、茶百道、奈雪、一点点、蜜雪冰城的咖啡因红绿灯与控卡暗号。</p>
+            </div>
+            <span class="channel-cta">进入奶茶品牌解码局 →</span>
+          </a>
+
+          <a class="channel-link-tile" href="./teas/">
+            <div>
+              <p class="channel-url">chinatea.pvf.cc/teas/</p>
+              <h3 class="channel-title">24 款原叶显影馆与国标六大茶类</h3>
+              <p class="channel-desc">完整收录绿茶、白茶、黄茶、乌龙、红茶、普洱与黑茶 24 款国民口粮档案，附国标 GB/T 30766-2014 工艺体感速查表。</p>
+            </div>
+            <span class="channel-cta">进入原叶风味显影馆 →</span>
+          </a>
+
+          <a class="channel-link-tile" href="./mixology/">
+            <div>
+              <p class="channel-url">chinatea.pvf.cc/mixology/</p>
+              <h3 class="channel-title">便利店三分钟冰杯特调吧（9 款配方）</h3>
+              <p class="channel-desc">新增中式脏咖平替「陈香熟普冰博克 Dirty」！连同茉莉椰青水、鸭屎香青柠气泡、伯牙风味茉莉轻乳共 9 款液体分层黄金比。</p>
+            </div>
+            <span class="channel-cta">进入便利店冰杯特调吧 →</span>
+          </a>
+
+          <a class="channel-link-tile" href="./coldbrew/">
+            <div>
+              <p class="channel-url">chinatea.pvf.cc/coldbrew/</p>
+              <h3 class="channel-title">冷萃实验台与茶圈黑话词典</h3>
+              <p class="channel-desc">为什么绿茶适合冷水直泡而熟普必须沸水润洗热萃急冷？内置工位水滴声出汤秒表、打工人年度省钱计算器与黑话翻译器。</p>
+            </div>
+            <span class="channel-cta">进入冷萃实验台与黑话词典 →</span>
+          </a>
         </div>
       </div>
     </section>
@@ -276,7 +340,7 @@
     <div class="container footer-grid">
       <div>
         <p class="footer-brand">CHINATEA 鲜叶局 · chinatea.pvf.cc</p>
-        <p style="margin-top: 0.45rem; max-width: 56ch;">面向年轻世代的中国原叶茶与新茶饮解码实验室。品牌饮品数值参考官方营养计算器与红绿灯公开区间（随杯型冰量略有浮动），仅供日常健康选饮参考。</p>
+        <p style="margin-top: 0.45rem; max-width: 56ch;">面向年轻世代的全品类中国原叶茶与新茶饮解码实验室。涵盖六大茶类 24 款名茶、云南普洱茶系与十大现制茶饮品牌参考数据。</p>
       </div>
       <ul class="footer-links">
         <li><a href="./">首页总览</a></li>

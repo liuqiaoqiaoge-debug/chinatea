@@ -1299,6 +1299,195 @@ input:focus-visible {
   }
 }
 
+/* 24-Tea Whole-Leaf Specimen Atlas Grid (Clean architectural 1px hairline grid, zero nested card cages) */
+.atlas-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.75rem;
+}
+
+.tea-atlas-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid var(--border);
+  border-left: 1px solid var(--border);
+}
+
+.tea-atlas-cell {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.9rem;
+  padding: 1.45rem;
+  background-color: var(--surface);
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  transition: background-color 160ms var(--ease-out);
+}
+
+.tea-atlas-cell:hover {
+  background-color: #F9FCFA;
+}
+
+.atlas-head-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.atlas-name-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.liquor-swatch {
+  width: 0.85rem;
+  height: 0.85rem;
+  border-radius: 50%;
+  flex-shrink: 0;
+  border: 1px solid rgba(13, 23, 18, 0.22);
+}
+
+.atlas-tea-title {
+  font-size: var(--text-body);
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.atlas-cost {
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.atlas-cat-line {
+  margin-top: 0.25rem;
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
+}
+
+.atlas-notes {
+  margin-top: 0.65rem;
+  font-size: var(--text-body);
+  color: var(--ink);
+}
+
+.atlas-brew-line {
+  margin-top: 0.5rem;
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
+}
+
+.atlas-foot-row {
+  padding-top: 0.85rem;
+  border-top: 1px dashed var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
+}
+
+.atlas-jump-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--accent);
+  cursor: pointer;
+}
+
+.atlas-jump-btn:hover {
+  text-decoration: underline;
+}
+
+/* Pu'er 4-Form Spotlight Section */
+.puer-spotlight-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: clamp(2rem, 4vw, 3.5rem);
+  align-items: start;
+}
+
+.puer-photo {
+  border-radius: 14px;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  background-color: var(--stage-dark);
+}
+
+.puer-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.puer-panel {
+  margin-top: 1.35rem;
+  padding-top: 1.35rem;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.puer-panel h3 {
+  font-size: var(--text-heading);
+  font-weight: 800;
+  line-height: 1.22;
+}
+
+.puer-subline {
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.puer-points {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.puer-points li {
+  font-size: var(--text-body);
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.puer-points li:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+@media (max-width: 1024px) {
+  .tea-atlas-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 920px) {
+  .puer-spotlight-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .tea-atlas-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
