@@ -1,0 +1,1061 @@
+/* CHINATEA 鲜叶局 (chinatea.pvf.cc) · Contemporary Youth Tea Specimen Lab */
+
+:root {
+  --bg: #F2F5F3;
+  --surface: #FFFFFF;
+  --surface-tint: #E3EAE5;
+  --stage-dark: #0A140F;
+  --stage-dark-elev: #122119;
+  --ink: #0D1712;
+  --ink-muted: #46584E;
+  --ink-on-dark: #F3F8F5;
+  --ink-on-dark-muted: #A7BEB0;
+  --accent: #137A3E;
+  --accent-hover: #0E6131;
+  --accent-on-dark: #38D97A;
+  --accent-soft: rgba(19, 122, 62, 0.10);
+  --warn-ink: #8A4B08;
+  --border: rgba(13, 23, 18, 0.11);
+  --border-strong: rgba(13, 23, 18, 0.22);
+  --border-dark: rgba(243, 248, 245, 0.14);
+
+  --font-sans: "Plus Jakarta Sans", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+
+  /* Strict 3-size body scale below the hero */
+  --text-heading: clamp(1.75rem, 2.7vw, 2.4rem);
+  --text-body: 1rem;
+  --text-sm: 0.875rem;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --container-max: 1200px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  line-height: 1.65;
+  color: var(--ink);
+  background-color: var(--bg);
+  font-variant-numeric: tabular-nums;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+  font-variant-numeric: tabular-nums;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 2.5rem);
+}
+
+/* Header: borderless over y=0 full-bleed hero, crisp separated bar once scrolled */
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 60;
+  color: var(--ink-on-dark);
+  background-color: transparent;
+  border-bottom: 1px solid transparent;
+  transition: background-color 200ms var(--ease-out), color 200ms var(--ease-out), border-color 200ms var(--ease-out), box-shadow 200ms var(--ease-out);
+}
+
+.site-header.is-scrolled {
+  color: var(--ink);
+  background-color: rgba(242, 245, 243, 0.94);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom-color: var(--border);
+  box-shadow: 0 4px 20px rgba(13, 23, 18, 0.04);
+}
+
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  height: 4.25rem;
+}
+
+.brand-mark {
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.brand-dot {
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background-color: var(--accent-on-dark);
+  transition: background-color 200ms var(--ease-out);
+}
+
+.site-header.is-scrolled .brand-dot {
+  background-color: var(--accent);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 1.75rem;
+  list-style: none;
+}
+
+.nav-links a {
+  font-size: var(--text-sm);
+  font-weight: 500;
+  opacity: 0.86;
+  transition: opacity 160ms var(--ease-out), color 160ms var(--ease-out);
+  white-space: nowrap;
+}
+
+.nav-links a:hover,
+.nav-links a:focus-visible {
+  opacity: 1;
+}
+
+.site-header.is-scrolled .nav-links a:hover {
+  color: var(--accent);
+}
+
+.nav-toggle {
+  display: none;
+  background: none;
+  border: 1px solid currentColor;
+  border-radius: 8px;
+  padding: 0.35rem 0.65rem;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Full-bleed Opening Hero (bleeds to y=0, non-split monumental stage, zero KPI footer strip) */
+.hero {
+  position: relative;
+  min-height: 100dvh;
+  display: flex;
+  align-items: flex-end;
+  padding-top: 6.5rem;
+  padding-bottom: clamp(3.5rem, 8vh, 6rem);
+  background-color: var(--stage-dark);
+  color: var(--ink-on-dark);
+  overflow: hidden;
+}
+
+.hero-media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.hero-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 68% center;
+}
+
+.hero-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    96deg,
+    rgba(9, 19, 14, 0.92) 0%,
+    rgba(9, 19, 14, 0.78) 46%,
+    rgba(9, 19, 14, 0.24) 78%,
+    rgba(9, 19, 14, 0.14) 100%
+  );
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 46rem;
+}
+
+.hero-title {
+  font-size: clamp(2.65rem, 6vw, 5.25rem);
+  font-weight: 800;
+  line-height: 1.06;
+  letter-spacing: -0.035em;
+  color: #FFFFFF;
+}
+
+.hero-sub {
+  margin-top: 1.35rem;
+  font-size: var(--text-body);
+  line-height: 1.7;
+  color: var(--ink-on-dark-muted);
+  max-width: 36rem;
+}
+
+.hero-actions {
+  margin-top: 2rem;
+}
+
+/* Primary Action Button (at most one per section) */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.85rem 1.6rem;
+  border-radius: 10px;
+  border: none;
+  background-color: var(--accent);
+  color: #FFFFFF;
+  font-size: var(--text-body);
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 180ms var(--ease-out), transform 180ms var(--ease-out);
+}
+
+.hero .btn-primary {
+  background-color: var(--accent-on-dark);
+  color: #07140C;
+}
+
+.hero .btn-primary:hover {
+  background-color: #52E68E;
+  transform: translateY(-1px);
+}
+
+.btn-primary:hover {
+  background-color: var(--accent-hover);
+  transform: translateY(-1px);
+}
+
+.btn-primary:focus-visible,
+.seg-btn:focus-visible,
+.spectrum-node:focus-visible,
+.tea-list-btn:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--accent-on-dark);
+  outline-offset: 2px;
+}
+
+/* Section Scaffolding */
+.section {
+  padding-block: clamp(4rem, 7vw, 6.5rem);
+}
+
+.section-surface {
+  background-color: var(--surface);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.section-dark {
+  background-color: var(--stage-dark);
+  color: var(--ink-on-dark);
+}
+
+.section-header {
+  max-width: 44rem;
+  margin-bottom: clamp(2.25rem, 4vw, 3.25rem);
+}
+
+.section-title {
+  font-size: var(--text-heading);
+  font-weight: 800;
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+}
+
+.section-desc {
+  margin-top: 0.85rem;
+  font-size: var(--text-body);
+  color: var(--ink-muted);
+  max-width: 62ch;
+}
+
+.section-dark .section-desc {
+  color: var(--ink-on-dark-muted);
+}
+
+/* Connected Segmented Controls (Non-button mode/filter rails) */
+.seg-rail {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  padding: 0.3rem;
+  border-radius: 10px;
+  background-color: var(--surface-tint);
+}
+
+.section-dark .seg-rail {
+  background-color: var(--stage-dark-elev);
+}
+
+.seg-btn {
+  flex: 1 1 auto;
+  min-width: fit-content;
+  padding: 0.55rem 0.9rem;
+  border: none;
+  border-radius: 7px;
+  background-color: transparent;
+  color: var(--ink-muted);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  text-align: center;
+  cursor: pointer;
+  transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out), box-shadow 160ms var(--ease-out);
+}
+
+.section-dark .seg-btn {
+  color: var(--ink-on-dark-muted);
+}
+
+.seg-btn[aria-checked="true"],
+.seg-btn[aria-selected="true"] {
+  background-color: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 1px 4px rgba(13, 23, 18, 0.08);
+}
+
+.section-dark .seg-btn[aria-checked="true"],
+.section-dark .seg-btn[aria-selected="true"] {
+  background-color: var(--accent-on-dark);
+  color: #07140C;
+}
+
+/* Section 1: Matcher & Digital Tea Receipt */
+.matcher-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: clamp(2rem, 4vw, 3.5rem);
+  align-items: start;
+}
+
+.control-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1.6rem;
+}
+
+.control-group {
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.control-group:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.control-label {
+  display: block;
+  font-size: var(--text-body);
+  font-weight: 700;
+  margin-bottom: 0.7rem;
+}
+
+/* Digital Tea Receipt (Clean architectural specimen sheet, zero nested boxes) */
+.receipt-sheet {
+  background-color: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 14px;
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+.receipt-meta {
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
+  padding-bottom: 0.9rem;
+  border-bottom: 1px dashed var(--border-strong);
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.receipt-tea-name {
+  margin-top: 1.1rem;
+  font-size: var(--text-heading);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.receipt-origin {
+  margin-top: 0.35rem;
+  font-size: var(--text-sm);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.receipt-formula {
+  margin-top: 1.15rem;
+  padding-top: 1.15rem;
+  border-top: 1px solid var(--border);
+  font-size: var(--text-body);
+  color: var(--ink);
+}
+
+.meter-list {
+  margin-top: 1.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+}
+
+.meter-row-top {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--text-sm);
+  margin-bottom: 0.35rem;
+}
+
+.meter-row-top strong {
+  font-weight: 700;
+}
+
+.meter-track {
+  height: 8px;
+  width: 100%;
+  background-color: var(--surface-tint);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.meter-fill {
+  height: 100%;
+  border-radius: 999px;
+  background-color: var(--accent);
+  transition: width 220ms var(--ease-out), background-color 220ms var(--ease-out);
+}
+
+.receipt-verdict {
+  margin-top: 1.25rem;
+  padding-top: 1.1rem;
+  border-top: 1px dashed var(--border-strong);
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
+}
+
+.receipt-actions {
+  margin-top: 1.35rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.copy-feedback {
+  font-size: var(--text-sm);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* Section 2: 2D Flavor Spectrum & Real-Time Tea Liquor Visualizer (Dark Stage) */
+.spectrum-toolbar {
+  margin-bottom: 1.75rem;
+  max-width: 38rem;
+}
+
+.spectrum-layout {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: clamp(1.75rem, 3.5vw, 3rem);
+  align-items: stretch;
+}
+
+.spectrum-board-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.spectrum-board {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  min-height: 320px;
+  background-color: var(--stage-dark-elev);
+  border: 1px solid var(--border-dark);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.spectrum-board::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background-color: rgba(243, 248, 245, 0.08);
+}
+
+.spectrum-board::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background-color: rgba(243, 248, 245, 0.08);
+}
+
+.axis-label {
+  position: absolute;
+  font-size: var(--text-sm);
+  color: var(--ink-on-dark-muted);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.axis-top { top: 0.65rem; left: 50%; transform: translateX(-50%); }
+.axis-bottom { bottom: 0.65rem; left: 50%; transform: translateX(-50%); }
+.axis-left { left: 0.75rem; top: 50%; transform: translateY(-50%); }
+.axis-right { right: 0.75rem; top: 50%; transform: translateY(-50%); }
+
+.spectrum-node {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 50%;
+  border: 2px solid #0A140F;
+  cursor: pointer;
+  z-index: 3;
+  transition: transform 180ms var(--ease-out), opacity 180ms var(--ease-out), box-shadow 180ms var(--ease-out);
+}
+
+.spectrum-node:hover {
+  transform: translate(-50%, -50%) scale(1.3);
+  z-index: 5;
+}
+
+.spectrum-node.is-active {
+  transform: translate(-50%, -50%) scale(1.45);
+  border-color: #FFFFFF;
+  box-shadow: 0 0 0 6px rgba(56, 217, 122, 0.25);
+  z-index: 6;
+}
+
+.spectrum-node.is-dimmed {
+  opacity: 0.2;
+}
+
+.tea-quick-rail {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.tea-list-btn {
+  padding: 0.4rem 0.75rem;
+  border-radius: 7px;
+  border: 1px solid var(--border-dark);
+  background-color: transparent;
+  color: var(--ink-on-dark-muted);
+  font-size: var(--text-sm);
+  cursor: pointer;
+  transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out), border-color 160ms var(--ease-out);
+}
+
+.tea-list-btn[aria-pressed="true"] {
+  background-color: var(--ink-on-dark);
+  color: var(--stage-dark);
+  border-color: var(--ink-on-dark);
+  font-weight: 700;
+}
+
+.specimen-panel {
+  border-top: 1px solid var(--border-dark);
+  padding-top: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.4rem;
+}
+
+.specimen-top {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.liquor-cup-svg {
+  width: 92px;
+  height: 92px;
+  flex-shrink: 0;
+}
+
+.specimen-title {
+  font-size: var(--text-heading);
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.specimen-sub {
+  margin-top: 0.3rem;
+  font-size: var(--text-sm);
+  color: var(--accent-on-dark);
+}
+
+.notes-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  border-top: 1px solid var(--border-dark);
+  border-bottom: 1px solid var(--border-dark);
+  padding-block: 1.2rem;
+}
+
+.notes-list li {
+  font-size: var(--text-body);
+  color: var(--ink-on-dark);
+}
+
+.notes-list span {
+  color: var(--ink-on-dark-muted);
+  margin-right: 0.5rem;
+}
+
+.specimen-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  font-size: var(--text-sm);
+}
+
+.specimen-metrics dt {
+  color: var(--ink-on-dark-muted);
+}
+
+.specimen-metrics dd {
+  margin-top: 0.2rem;
+  font-size: var(--text-body);
+  font-weight: 700;
+  color: var(--ink-on-dark);
+}
+
+.specimen-tip {
+  font-size: var(--text-sm);
+  color: var(--ink-on-dark-muted);
+}
+
+/* Section 3: Convenience-Store 3-Minute Tea Mixology Bar */
+.mixology-top-photo {
+  margin-bottom: 2.25rem;
+  border-radius: 14px;
+  overflow: hidden;
+  aspect-ratio: 21 / 9;
+  background-color: var(--surface-tint);
+}
+
+.mixology-top-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.mixology-stage {
+  margin-top: 1.75rem;
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: clamp(1.75rem, 4vw, 3.5rem);
+  align-items: center;
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--border);
+}
+
+.glass-diagram-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.highball-glass {
+  width: 168px;
+  height: 248px;
+  border: 2px solid var(--ink);
+  border-top-width: 1px;
+  border-radius: 6px 6px 22px 22px;
+  padding: 6px;
+  background-color: #FFFFFF;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 3px;
+  position: relative;
+  overflow: hidden;
+}
+
+.glass-layer {
+  width: 100%;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding-inline: 0.4rem;
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--ink);
+  transition: height 240ms var(--ease-out), background-color 240ms var(--ease-out);
+}
+
+.mixology-detail h3 {
+  font-size: var(--text-body);
+  font-weight: 800;
+  color: var(--accent);
+}
+
+.mixology-name {
+  margin-top: 0.25rem;
+  font-size: var(--text-heading);
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.mixology-steps {
+  margin-top: 1.15rem;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.mixology-steps li {
+  font-size: var(--text-body);
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.mixology-note {
+  margin-top: 1rem;
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
+}
+
+/* Section 4: Cold-Brew Science Lab, Audio Timer & Yearly Savings */
+.coldbrew-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(2rem, 4vw, 3.5rem);
+  align-items: start;
+}
+
+.lab-photo {
+  border-radius: 14px;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  margin-bottom: 1.5rem;
+}
+
+.lab-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.safety-callout {
+  padding-left: 1rem;
+  border-left: 3px solid var(--accent);
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
+}
+
+.safety-callout strong {
+  color: var(--ink);
+}
+
+.lab-bars {
+  margin-top: 1.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.lab-rule-box {
+  margin-top: 1.25rem;
+  padding-top: 1.15rem;
+  border-top: 1px solid var(--border);
+  font-size: var(--text-body);
+}
+
+.tools-duo {
+  margin-top: 3rem;
+  padding-top: 2.5rem;
+  border-top: 1px solid var(--border);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(2rem, 4vw, 3.5rem);
+}
+
+.tool-title {
+  font-size: var(--text-body);
+  font-weight: 800;
+  margin-bottom: 0.75rem;
+}
+
+.timer-display {
+  margin-block: 1.1rem;
+  font-size: var(--text-heading);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.timer-controls {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.link-reset {
+  background: none;
+  border: none;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--ink-muted);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.range-slider {
+  width: 100%;
+  margin-block: 0.9rem;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.savings-readout {
+  margin-top: 0.85rem;
+  font-size: var(--text-heading);
+  font-weight: 800;
+  color: var(--accent);
+}
+
+/* Section 5: Anti-Jargon Plain-Chinese Translator */
+.glossary-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.75rem;
+}
+
+.search-input {
+  padding: 0.6rem 0.95rem;
+  border-radius: 9px;
+  border: 1px solid var(--border-strong);
+  background-color: var(--surface);
+  font-size: var(--text-body);
+  min-width: 240px;
+}
+
+.glossary-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0 2.5rem;
+  border-top: 1px solid var(--border);
+}
+
+.glossary-item {
+  padding-block: 1.5rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.glossary-item h3 {
+  font-size: var(--text-body);
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.glossary-quote {
+  margin-top: 0.35rem;
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
+}
+
+.glossary-plain {
+  margin-top: 0.65rem;
+  font-size: var(--text-body);
+}
+
+.glossary-action {
+  margin-top: 0.55rem;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--accent);
+}
+
+/* Footer */
+.site-footer {
+  padding-block: 3rem;
+  background-color: var(--stage-dark);
+  color: var(--ink-on-dark-muted);
+  border-top: 1px solid var(--border-dark);
+  font-size: var(--text-sm);
+}
+
+.footer-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.footer-brand {
+  color: var(--ink-on-dark);
+  font-size: var(--text-body);
+  font-weight: 800;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  list-style: none;
+}
+
+.footer-links a:hover {
+  color: var(--ink-on-dark);
+  text-decoration: underline;
+}
+
+/* Responsive Mobile Adaptation (390x844 zero horizontal overflow) */
+@media (max-width: 920px) {
+  .matcher-grid,
+  .spectrum-layout,
+  .mixology-stage,
+  .coldbrew-layout,
+  .tools-duo,
+  .glossary-list {
+    grid-template-columns: 1fr;
+  }
+
+  .mixology-top-photo {
+    aspect-ratio: 16 / 9;
+  }
+
+  .mixology-stage {
+    justify-items: start;
+  }
+
+  .glass-diagram-wrap {
+    width: 100%;
+    align-items: flex-start;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+  }
+}
+
+@media (max-width: 760px) {
+  .nav-toggle {
+    display: inline-flex;
+  }
+
+  .nav-links {
+    position: absolute;
+    top: 4.25rem;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.9rem;
+    padding: 1.25rem 1.5rem;
+    background-color: var(--stage-dark);
+    color: var(--ink-on-dark);
+    border-bottom: 1px solid var(--border-dark);
+    display: none;
+  }
+
+  .site-header.is-scrolled .nav-links {
+    background-color: var(--surface);
+    color: var(--ink);
+    border-bottom-color: var(--border);
+  }
+
+  .nav-links.is-open {
+    display: flex;
+  }
+
+  .hero {
+    min-height: 92dvh;
+    align-items: flex-end;
+  }
+
+  .hero-media img {
+    object-position: 72% center;
+  }
+
+  .hero-scrim {
+    background: linear-gradient(
+      180deg,
+      rgba(9, 19, 14, 0.45) 0%,
+      rgba(9, 19, 14, 0.76) 45%,
+      rgba(9, 19, 14, 0.95) 100%
+    );
+  }
+
+  .specimen-metrics {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .search-input {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
