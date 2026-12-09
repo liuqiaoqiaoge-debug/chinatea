@@ -232,6 +232,7 @@ a {
   line-height: 1.06;
   letter-spacing: -0.035em;
   color: #FFFFFF;
+  text-wrap: balance;
 }
 
 .hero-sub {
@@ -314,6 +315,7 @@ input:focus-visible {
   font-weight: 800;
   line-height: 1.18;
   letter-spacing: -0.025em;
+  text-wrap: balance;
 }
 
 .section-desc {
@@ -990,11 +992,12 @@ input:focus-visible {
 }
 
 .workspace-masthead h1 {
-  font-size: clamp(2.1rem, 4.2vw, 3.35rem);
+  font-size: clamp(2.1rem, 4vw, 3.25rem);
   font-weight: 800;
-  line-height: 1.12;
+  line-height: 1.14;
   letter-spacing: -0.03em;
-  max-width: 44rem;
+  max-width: 49rem;
+  text-wrap: balance;
 }
 
 .workspace-masthead p {
