@@ -225,7 +225,7 @@ a {
   font-size: var(--text-body);
   line-height: 1.7;
   color: var(--ink-on-dark-muted);
-  max-width: 36rem;
+  max-width: 40rem;
 }
 
 .hero-actions {
@@ -275,6 +275,7 @@ input:focus-visible {
 
 /* Section Scaffolding */
 .section {
+  scroll-margin-top: 4.5rem;
   padding-block: clamp(4rem, 7vw, 6.5rem);
 }
 
