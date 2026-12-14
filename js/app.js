@@ -1,4 +1,4 @@
-// CHINATEA 鲜叶局 (chinatea.pvf.cc) · 全站多页面共享交互引擎
+// CHINATEA 鲜叶局 (main.dlbp1wfz2rks8.amplifyapp.com) · 全站多页面共享交互引擎
 // 支持总站首页 (/) 与四大独立二级网址 (/milktea/ · /teas/ · /mixology/ · /coldbrew/)
 
 (function () {
@@ -150,7 +150,7 @@
           "隐藏点法：" + d.orderCode,
           "体感账本：咖啡因约 " + d.caffeineMg + "mg（约 " + americanoRatio + " 杯美式） · 控卡热量约 " + d.lowKcal + " kcal",
           "居家平替：" + d.diyReplica,
-          "更多品牌解码：https://chinatea.pvf.cc/milktea/"
+          "更多品牌解码：https://main.dlbp1wfz2rks8.amplifyapp.com/milktea/"
         ].join("\n");
         return;
       }
@@ -193,7 +193,7 @@
         "前中后调：" + tea.topNote + " / " + tea.heartNote + " / " + tea.baseNote,
         "极简泡法：" + formula,
         "体感账本：咖啡因约 " + cafMg + "mg（约 " + americanoRatio + " 杯美式） · 单杯成本约 ¥" + tea.cupCost.toFixed(1),
-        "在线寻茶：https://chinatea.pvf.cc/"
+        "在线寻茶：https://main.dlbp1wfz2rks8.amplifyapp.com/"
       ].join("\n");
     }
 
@@ -396,7 +396,7 @@
     if (mtCopyBtn) {
       mtCopyBtn.addEventListener("click", function () {
         const d = DATA.milkteaDrinks.find(function (item) { return item.id === selectedDrinkId; }) || DATA.milkteaDrinks[0];
-        const text = "【" + d.brandName + " · " + d.name + " 点单备忘】\n" + d.orderCode + "\n（咖啡因约 " + d.caffeineMg + "mg · 控卡约 " + d.lowKcal + " kcal · 来自 chinatea.pvf.cc/milktea/）";
+        const text = "【" + d.brandName + " · " + d.name + " 点单备忘】\n" + d.orderCode + "\n（咖啡因约 " + d.caffeineMg + "mg · 控卡约 " + d.lowKcal + " kcal · 来自 https://main.dlbp1wfz2rks8.amplifyapp.com/milktea/）";
         copyTextWithFeedback(text, document.getElementById("mtCopyFeedback"), "已复制控卡点单口令");
       });
     }

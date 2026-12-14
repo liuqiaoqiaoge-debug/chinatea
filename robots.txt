@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://chinatea.pvf.cc/sitemap.xml
+Sitemap: https://main.dlbp1wfz2rks8.amplifyapp.com/sitemap.xml

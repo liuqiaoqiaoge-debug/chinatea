@@ -1,4 +1,4 @@
-// CHINATEA 鲜叶局 (chinatea.pvf.cc) · 年轻世代原叶实验室核心数据集
+// CHINATEA 鲜叶局 (main.dlbp1wfz2rks8.amplifyapp.com) · 年轻世代原叶实验室核心数据集
 // 数据依据：GB/T 30766-2014 茶叶分类、农科院茶研所冷泡溶出规律及 L-茶氨酸神经科学文献
 
 window.CHINATEA_DATA = {
